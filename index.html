@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Surprise!</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+        }
+        
+        /* Happy Birthday Text */
+        .birthday-title {
+            font-size: 3.5rem;
+            color: #d63384;
+            text-shadow: 3px 3px 0 #ffde59, 6px 6px 0 rgba(0, 0, 0, 0.1);
+            margin-bottom: 40px;
+            animation: bounce 2s infinite alternate;
+        }
+        
+        @keyframes bounce {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-15px); }
+        }
+        
+        /* Instructions */
+        .instructions {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 15px;
+            border-radius: 15px;
+            margin: 20px 0;
+            font-size: 1.2rem;
+            color: #555;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.5;
+        }
+        
+        /* Runaway Button */
+        .runaway-button {
+            padding: 20px 40px;
+            font-size: 1.8rem;
+            background: linear-gradient(to right, #ff6b6b, #ff8e53);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            margin: 30px auto;
+            z-index: 10;
+        }
+        
+        .runaway-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Timer */
+        .timer {
+            font-size: 1.5rem;
+            color: #333;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 50px;
+            display: inline-block;
+        }
+        
+        /* Heart Container */
+        .heart-container {
+            position: relative;
+            width: 400px;
+            height: 400px;
+            margin: 40px auto;
+            display: none;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .heart {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: #ff4757;
+            transform: rotate(45deg);
+            box-shadow: 0 0 50px rgba(255, 71, 87, 0.7);
+        }
+        
+        .heart:before,
+        .heart:after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: #ff4757;
+            border-radius: 50%;
+        }
+        
+        .heart:before {
+            top: -50%;
+            left: 0;
+        }
+        
+        .heart:after {
+            top: 0;
+            left: -50%;
+        }
+        
+        .heart-image {
+            position: absolute;
+            width: 70%;
+            height: 70%;
+            object-fit: cover;
+            border-radius: 10px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-45deg);
+            z-index: 2;
+            border: 8px solid white;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Music Player */
+        .music-player {
+            margin-top: 30px;
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 15px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            display: none;
+        }
+        
+        .music-control {
+            background-color: #ff6b6b;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .song-title {
+            font-size: 1.2rem;
+            color: #333;
+        }
+        
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            width: 15px;
+            height: 15px;
+            opacity: 0;
+            z-index: 1;
+        }
+        
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .birthday-title {
+                font-size: 2.5rem;
+            }
+            
+            .heart-container {
+                width: 300px;
+                height: 300px;
+            }
+            
+            .runaway-button {
+                font-size: 1.5rem;
+                padding: 15px 30px;
+            }
+            
+            .instructions {
+                font-size: 1.1rem;
+                padding: 12px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .birthday-title {
+                font-size: 2rem;
+            }
+            
+            .heart-container {
+                width: 250px;
+ height: 250px;
+            }
+            
+            .runaway-button {
+                font-size: 1.2rem;
+                padding: 12px 24px;
+            }
+            
+            .instructions {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="birthday-title">🎉 Happy Birthday! 🎂</h1>
+        
+        <div class="instructions">
+            <p><i class="fas fa-mouse-pointer"></i> Try to click the button below!</p>
+            <p>It will run away from your cursor!</p>
+            <p><i class="far fa-clock"></i> After 10 seconds, a beautiful surprise will appear!</p>
+        </div>
+        
+        <button class="runaway-button" id="runawayBtn">
+            <i class="fas fa-birthday-cake"></i> Click Me! <i class="fas fa-gift"></i>
+        </button>
+        
+        <div class="timer" id="timer">Surprise in: <span id="countdown">10</span> seconds</div>
+        
+        <div class="heart-container" id="heartContainer">
+            <div class="heart"></div>
+            <!-- YOUR PHOTO EMBEDDED HERE -->
+            <img src="https://i.ibb.co/cKg92KZ1/photo.jpg" alt="Birthday Celebration" class="heart-image">
+        </div>
+        
+        <div class="music-player" id="musicPlayer">
+            <button class="music-control" id="playBtn">
+                <i class="fas fa-play"></i>
+            </button>
+            <button class="music-control" id="pauseBtn">
+                <i class="fas fa-pause"></i>
+            </button>
+            <div class="song-title">Birthday Celebration Song</div>
+        </div>
+        
+        <div class="instructions" style="margin-top: 40px;">
+            <p><i class="fas fa-heart" style="color: #ff4757;"></i> Made with love for a special person's birthday!</p>
+            <p><i class="fas fa-music"></i> Enjoy the music and surprise!</p>
+        </div>
+    </div>
+    
+    <!-- YOUR SONG EMBEDDED HERE -->
+    <audio id="birthdaySong" loop>
+        <source src="https://tmpfiles.org/dl/17813756/song.mp3.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <script>
+        // DOM Elements
+        const runawayBtn = document.getElementById('runawayBtn');
+        const timerElement = document.getElementById('timer');
+        const countdownElement = document.getElementById('countdown');
+        const heartContainer = document.getElementById('heartContainer');
+        const musicPlayer = document.getElementById('musicPlayer');
+        const birthdaySong = document.getElementById('birthdaySong');
+        const playBtn = document.getElementById('playBtn');
+        const pauseBtn = document.getElementById('pauseBtn');
+        
+        // Variables
+        let countdown = 10;
+        let countdownInterval;
+        let hasStartedCountdown = false;
+        
+        // Make button run away from cursor
+        runawayBtn.addEventListener('mouseover', function() {
+            // Get viewport dimensions
+            const viewportWidth = window.innerWidth;
+            const viewportHeight = window.innerHeight;
+            
+            // Get button dimensions
+            const btnWidth = runawayBtn.offsetWidth;
+            const btnHeight = runawayBtn.offsetHeight;
+            
+            // Calculate max positions to keep button fully visible
+            const maxX = viewportWidth - btnWidth - 20;
+            const maxY = viewportHeight - btnHeight - 20;
+            
+            // Generate random position within bounds
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+            
+            // Apply new position
+            runawayBtn.style.position = 'absolute';
+            runawayBtn.style.left = `${randomX}px`;
+            runawayBtn.style.top = `${randomY}px`;
+            
+            // Start countdown when button is first hovered
+            if (!hasStartedCountdown) {
+                startCountdown();
+                hasStartedCountdown = true;
+            }
+        });
+        
+        // Start the 10-second countdown
+        function startCountdown() {
+            timerElement.style.display = 'block';
+            countdownInterval = setInterval(() => {
+                countdown--;
+                countdownElement.textContent = countdown;
+                
+                if (countdown <= 0) {
+                    clearInterval(countdownInterval);
+                    showHeartAndPlaySong();
+                }
+            }, 1000);
+        }
+        
+        // Show heart and play birthday song
+        function showHeartAndPlaySong() {
+            // Hide button and timer
+            runawayBtn.style.display = 'none';
+            timerElement.style.display = 'none';
+            
+            // Show heart container with your photo
+            heartContainer.style.display = 'block';
+            
+            // Show music player
+            musicPlayer.style.display = 'flex';
+            
+            // Play your birthday song
+            birthdaySong.play().then(() => {
+                console.log("Your song is playing!");
+            }).catch(error => {
+                console.log("Autoplay prevented. Click play button to start.");
+                // Show a message if autoplay is blocked
+                const songTitle = document.querySelector('.song-title');
+                songTitle.innerHTML = '<i class="fas fa-hand-point-up"></i> Click play button to start music';
+            });
+            
+            // Create confetti effect
+            createConfetti();
+        }
+        
+        // Music controls
+        playBtn.addEventListener('click', () => {
+            birthdaySong.play();
+            const songTitle = document.querySelector('.song-title');
+            songTitle.textContent = "Birthday Celebration Song";
+        });
+        
+        pauseBtn.addEventListener('click', () => {
+            birthdaySong.pause();
+        });
+        
+        // Create confetti animation
+        function createConfetti() {
+            const colors = ['#ff6b6b', '#ffde59', '#1dd1a1', '#54a0ff', '#5f27cd'];
+            
+            for (let i = 0; i < 150; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                
+                // Random properties
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const size = Math.random() * 15 + 5;
+                const startX = Math.random() * window.innerWidth;
+                const endX = startX + (Math.random() * 200 - 100);
+                const startY = -20;
+                const endY = window.innerHeight + 20;
+                const rotation = Math.random() * 360;
+                const duration = Math.random() * 3 + 2;
+                const delay = Math.random() * 2;
+                
+                // Apply styles
+                confetti.style.width = `${size}px`;
+                confetti.style.height = `${size}px`;
+                confetti.style.backgroundColor = color;
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                confetti.style.left = `${startX}px`;
+                confetti.style.top = `${startY}px`;
+                
+                // Add to DOM
+                document.body.appendChild(confetti);
+                
+                // Animate
+                setTimeout(() => {
+                    confetti.style.transition = `all ${duration}s ease-in`;
+                    confetti.style.opacity = '1';
+                    confetti.style.transform = `translate(${endX - startX}px, ${endY}px) rotate(${rotation}deg)`;
+                    
+                    // Remove after animation completes
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, duration * 1000);
+                }, delay * 1000);
+            }
+            
+            // Continue creating confetti every 2 seconds
+            setInterval(createConfetti, 2000);
+        }
+        
+        // Initialize
+        window.addEventListener('DOMContentLoaded', () => {
+            // Hide timer initially
+            timerElement.style.display = 'none';
+            
+            // Preload your song for better performance
+            birthdaySong.load();
+            
+            // Add click event to button as well (for mobile users)
+            runawayBtn.addEventListener('click', () => {
+                if (!hasStartedCountdown) {
+                    startCountdown();
+                    hasStartedCountdown = true;
+                }
+            });
+            
+            // Touch support for mobile devices
+            runawayBtn.addEventListener('touchstart', function(e) {
+                e.preventDefault();
+                if (!hasStartedCountdown) {
+                    startCountdown();
+                    hasStartedCountdown = true;
+                }
+                
+                // Also move the button on touch
+                const viewportWidth = window.innerWidth;
+                const viewportHeight = window.innerHeight;
+                const btnWidth = runawayBtn.offsetWidth;
+                const btnHeight = runawayBtn.offsetHeight;
+                const maxX = viewportWidth - btnWidth - 20;
+                const maxY = viewportHeight - btnHeight - 20;
+                const randomX = Math.floor(Math.random() * maxX);
+                const randomY = Math.floor(Math.random() * maxY);
+                
+                runawayBtn.style.position = 'absolute';
+                runawayBtn.style.left = `${randomX}px`;
+                runawayBtn.style.top = `${randomY}px`;
+            });
+            
+            // Display loaded message
+            console.log("Birthday website loaded with your custom photo and song!");
+        });
+    </script>
+</body>
+</html>
